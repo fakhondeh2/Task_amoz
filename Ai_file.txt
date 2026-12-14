@@ -16,4 +16,5 @@
 
 فایل 7 انجام شد
 
-فایل 8 درحال انجام(تسک 17)
+فایل 8 انجام شد
+- کاربر تسک‌های فایل 8 (Model Relationships) را انجام داد؛ ForeignKey، ManyToManyField (با through)، OneToOneField، on_delete، related_name، کوئری‌های رو به جلو و معکوس، فیلتر بر اساس روابط، select_related و prefetch_related و CheckConstraint را تمرین کرد.
