@@ -85,7 +85,7 @@ class Book (models.Model):
     published_date = models.DateField(verbose_name="تاریخ انتشار", help_text="لطفا تاریخ انتشار کتاب را وارد کنید")
     author = models.ForeignKey(Author, on_delete=models.PROTECT, related_name="written_books" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
     is_available=models.BooleanField(default=True , verbose_name="وضعیت دسترسی",help_text="وضعیت دسترسی کاربران به کتاب را انتخاب کنید")
-    tags = models.ManyToManyField(Tag,related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید",blank=True)
+    tags = models.ManyToManyField(Tag,through='BookTag',related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید",blank=True)
     cover = models.ImageField(upload_to=upload_image , null=True , blank=True , verbose_name="جلد کتاب", help_text="تصویر جلد کتاب را بارگذاری کنید")
     language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa", verbose_name="زبان", help_text="زبان کتاب را انتخاب کنید")
     editor = models.ForeignKey(Author , related_name="edited_books" , verbose_name="تغییر دهنده ", help_text="لطفا ادیتور کتاب رو نام ببرید", on_delete=models.SET_NULL , null=True, blank=True)
@@ -118,3 +118,17 @@ class Review (models.Model):
         verbose_name = 'Review'
         verbose_name_plural = 'Reviews'
         ordering = ['-created_at']
+
+
+
+
+
+
+
+    class BookTag(models.Model):
+        book_id = models.ForeignKey()
+        tag_id = models.ForeignKey()
+        date_created = models.DateTimeField(auto_now_add=True)
+
+        class Meta:
+            db_table = 'BookTag'
