@@ -126,8 +126,8 @@ class Review (models.Model):
 
 
 class BookTag(models.Model):
-    book_id = models.ForeignKey(Book, on_delete=models.CASCADE)
-    tag_id = models.ForeignKey(Tag,on_delete=models.CASCADE)
+    book_id = models.ForeignKey(Book, on_delete=models.CASCADE , unique=True)
+    tag_id = models.ForeignKey(Tag,on_delete=models.CASCADE , unique=True)
     added_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
