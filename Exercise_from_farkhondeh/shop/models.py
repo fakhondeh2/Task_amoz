@@ -134,7 +134,7 @@ class BookTag(models.Model):
         db_table = 'BookTag'
         constraints = [
             models.UniqueConstraint(
-                fields=['book', 'tag'],
+                fields=['book_id', 'tag_id'],
                 name='unique_book_tag'
             )
         ]
