@@ -126,9 +126,15 @@ class Review (models.Model):
 
 
 class BookTag(models.Model):
-    book_id = models.ForeignKey(Book, on_delete=models.CASCADE , unique=True)
-    tag_id = models.ForeignKey(Tag,on_delete=models.CASCADE , unique=True)
+    book_id = models.ForeignKey(Book, on_delete=models.CASCADE)
+    tag_id = models.ForeignKey(Tag,on_delete=models.CASCADE)
     added_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'BookTag'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['book', 'tag'],
+                name='unique_book_tag'
+            )
+        ]
