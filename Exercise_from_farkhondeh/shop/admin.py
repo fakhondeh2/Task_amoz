@@ -1,15 +1,21 @@
 from django.contrib import admin
 
-from shop.models import Book, Review, Author, Profile, Tag
+from shop.models import Book, Review, Author, Profile, Tag , BookTag
 
 
 # Register your models here.
+class BookTag_Inline(admin.StackedInline):
+    model = BookTag
+    extra = 1
+    fields = ("tag",)
 
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
 
     list_display = ['__str__','isbn', 'price','author']
+    inlines = [BookTag_Inline]
+    exclude = ('tags',)
 
 
 
