@@ -100,6 +100,11 @@ class Book (models.Model):
         verbose_name = 'Book'
         verbose_name_plural = 'Books'
         ordering = ['-published_date']
+        constrains=[
+            models.CheckConstraint(
+                condition=models.Q(price__gte=0)
+            )
+        ]
 
 
 class Review (models.Model):
