@@ -75,10 +75,10 @@ class BookQuerySet(models.QuerySet):
         return self.filter(stock__gt=0,is_available=True)
 
     def on_sale(self):
-        Book.objects.filter(
+        return self.filter(
             stock__gt=0,
-            discount_price__null=False,
-            discount_price__lt=F('price')
+            discount_price__isnull=False,
+            discount_price__lte=F('price')
         )
 
 class Book (models.Model):
