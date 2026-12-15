@@ -70,7 +70,8 @@ class Tag (models.Model):
         ordering = ['name']
 
 
-
+class BookQuerySet(models.QuerySet):
+    pass
 
 class Book (models.Model):
     LANGUAGE_CHOICES = [
@@ -78,6 +79,7 @@ class Book (models.Model):
         ("en","english"),
         ("ar","arabic"),
     ]
+    objects = BookQuerySet.as_manager()
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید" , db_index=True)
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
     stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید",default=0)
@@ -100,9 +102,10 @@ class Book (models.Model):
         verbose_name = 'Book'
         verbose_name_plural = 'Books'
         ordering = ['-published_date']
-        constrains=[
+        constraints=[
             models.CheckConstraint(
-                condition=models.Q(price__gte=0)
+                condition=models.Q(price__gte=0),
+                name='price_gte_0'
             )
         ]
 
