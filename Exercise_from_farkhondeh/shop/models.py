@@ -1,6 +1,6 @@
 import os
 import random
-
+from django.db.models import F
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -73,6 +73,13 @@ class Tag (models.Model):
 class BookQuerySet(models.QuerySet):
     def available(self):
         return self.filter(stock__gt=0,is_available=True)
+
+    def on_sale(self):
+        Book.objects.filter(
+            stock__gt=0,
+            discount_price__null=False,
+            discount_price__lt=F('price')
+        )
 
 class Book (models.Model):
     LANGUAGE_CHOICES = [
