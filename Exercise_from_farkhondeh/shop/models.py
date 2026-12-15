@@ -92,7 +92,7 @@ class Book (models.Model):
     cover = models.ImageField(upload_to=upload_image , null=True , blank=True , verbose_name="جلد کتاب", help_text="تصویر جلد کتاب را بارگذاری کنید")
     language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa", verbose_name="زبان", help_text="زبان کتاب را انتخاب کنید")
     editor = models.ForeignKey(Author , related_name="edited_books" , verbose_name="تغییر دهنده ", help_text="لطفا ادیتور کتاب رو نام ببرید", on_delete=models.SET_NULL , null=True, blank=True)
-    discount_price = models.DecimalField(null=True , blank=True , )
+    discount_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name="قیمت با تخفیف", help_text="لطفا قیمت با تخفیف کتاب را وارد کنید")
 
 
     def __str__(self):
