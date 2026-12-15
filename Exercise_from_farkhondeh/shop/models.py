@@ -71,7 +71,8 @@ class Tag (models.Model):
 
 
 class BookQuerySet(models.QuerySet):
-    pass
+    def available(self):
+        return self.filter(stock__gt=0,is_available=True)
 
 class Book (models.Model):
     LANGUAGE_CHOICES = [
@@ -91,6 +92,7 @@ class Book (models.Model):
     cover = models.ImageField(upload_to=upload_image , null=True , blank=True , verbose_name="جلد کتاب", help_text="تصویر جلد کتاب را بارگذاری کنید")
     language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa", verbose_name="زبان", help_text="زبان کتاب را انتخاب کنید")
     editor = models.ForeignKey(Author , related_name="edited_books" , verbose_name="تغییر دهنده ", help_text="لطفا ادیتور کتاب رو نام ببرید", on_delete=models.SET_NULL , null=True, blank=True)
+    discount_price = models.DecimalField(null=True , blank=True , )
 
 
     def __str__(self):
