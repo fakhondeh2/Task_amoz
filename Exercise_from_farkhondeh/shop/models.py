@@ -84,9 +84,9 @@ class BookQuerySet(models.QuerySet):
     def by_author(self, name):
         return self.filter(author__name__icontains=name)
 
-    def popular(self,min_riview=3):
+    def popular(self,min_review=3):
         with_count=self.annotate(review_count=Count('review'))
-        return with_count.filter(review_count__gte=min_riview)
+        return with_count.filter(review_count__gte=min_review)
 
 
 class Book (models.Model):
