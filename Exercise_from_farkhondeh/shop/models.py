@@ -81,8 +81,8 @@ class BookQuerySet(models.QuerySet):
             discount_price__lte=F('price')
         )
 
-    def by_author(self,author):
-        return self.filter(Book__author__name=author)
+    def by_author(self, name):
+        return self.filter(author__name__icontains=name)
 
 class Book (models.Model):
     LANGUAGE_CHOICES = [
