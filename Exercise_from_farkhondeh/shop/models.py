@@ -70,6 +70,18 @@ class Tag (models.Model):
         ordering = ['name']
 
 
+
+class BookDiscountManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            discount_price__isnull=False
+        )
+
+
+
+
+
+
 class BookQuerySet(models.QuerySet):
     def available(self):
         return self.filter(stock__gt=0,is_available=True)
@@ -95,7 +107,6 @@ class Book (models.Model):
         ("en","english"),
         ("ar","arabic"),
     ]
-    objects = BookQuerySet.as_manager()
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید" , db_index=True)
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
     stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید",default=0)
@@ -108,6 +119,8 @@ class Book (models.Model):
     language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa", verbose_name="زبان", help_text="زبان کتاب را انتخاب کنید")
     editor = models.ForeignKey(Author , related_name="edited_books" , verbose_name="تغییر دهنده ", help_text="لطفا ادیتور کتاب رو نام ببرید", on_delete=models.SET_NULL , null=True, blank=True)
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name="قیمت با تخفیف", help_text="لطفا قیمت با تخفیف کتاب را وارد کنید")
+    objects = BookQuerySet.as_manager()
+    discounted = BookDiscountManager()
 
 
     def __str__(self):
