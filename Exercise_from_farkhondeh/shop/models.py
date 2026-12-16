@@ -120,7 +120,7 @@ class Book (models.Model):
     editor = models.ForeignKey(Author , related_name="edited_books" , verbose_name="تغییر دهنده ", help_text="لطفا ادیتور کتاب رو نام ببرید", on_delete=models.SET_NULL , null=True, blank=True)
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name="قیمت با تخفیف", help_text="لطفا قیمت با تخفیف کتاب را وارد کنید")
     objects = BookQuerySet.as_manager()
-    discounted = BookDiscountManager()
+
 
 
     def __str__(self):
@@ -148,6 +148,7 @@ class BookDiscountManager(models.Manager):
 
 
 class Books_have_offer(Book):
+    discounted = BookDiscountManager()
 
     class Meta:
         proxy = True

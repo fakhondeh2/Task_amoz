@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from shop.models import Book, Review, Author, Profile, Tag , BookTag
+from shop.models import Book, Review, Author, Profile, Tag, BookTag, Books_have_offer
 
 
 # Register your models here.
@@ -16,6 +16,21 @@ class BookAdmin(admin.ModelAdmin):
     list_display = ['__str__','isbn', 'price','author']
     inlines = [BookTag_Inline]
     exclude = ('tags',)
+
+
+
+@admin.register(Books_have_offer)
+class Books_have_offerAdmin(admin.ModelAdmin):
+
+    list_display = ['__str__','isbn', 'price','author']
+    inlines = [BookTag_Inline]
+    exclude = ('tags',)
+
+
+
+
+
+
 
 
 
