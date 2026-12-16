@@ -10,3 +10,4 @@ git-lab/nude_modules/
 **/migrations/*
 !*/migrations/__init__.py
 venv/
+models_backup.py
