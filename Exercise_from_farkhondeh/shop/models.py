@@ -71,11 +71,11 @@ class Tag (models.Model):
 
 
 
-class BookDiscountManager(models.Manager):
-    def get_queryset(self):
-        return super().get_queryset().filter(
-            discount_price__isnull=False
-        )
+# class BookDiscountManager(models.Manager):
+#     def get_queryset(self):
+#         return super().get_queryset().filter(
+#             discount_price__isnull=False
+#         )
 
 
 
@@ -138,6 +138,24 @@ class Book (models.Model):
                 name='price_gte_0'
             )
         ]
+
+
+class BookDiscountManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            discount_price__isnull=False
+        )
+
+
+class Books_have_offer(Book):
+
+    class Meta:
+        proxy = True
+        verbose_name_plural = 'Books have offer'
+
+
+
+
 
 
 class Review (models.Model):
