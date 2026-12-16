@@ -158,12 +158,18 @@ class Books_have_offer(Book):
 
 
 
+class ReviewQuerySet(models.QuerySet):
+    def positive(self):
+        return self.filter(rating__gte=4)
+
+
 
 class Review (models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="review" ,verbose_name="کتاب", help_text="کتاب موردنظر را انتخاب کنید")
     rating = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)], verbose_name="امتیاز", help_text="امتیازی بین ۱ تا ۵ برای کتاب وارد کنید")
     comment = models.TextField(verbose_name="نظر", help_text="نظر خود را درباره کتاب بنویسید")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت نظر", help_text="زمان ثبت نظر به صورت خودکار ذخیره می‌شود")
+    objects = ReviewQuerySet.as_manager()
 
     def __str__(self):
         return f"{self.book.title} - {self.rating}/5"
