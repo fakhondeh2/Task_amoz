@@ -1,6 +1,6 @@
 import os
 import random
-from django.db.models import F
+from django.db.models import F , Count
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -83,6 +83,11 @@ class BookQuerySet(models.QuerySet):
 
     def by_author(self, name):
         return self.filter(author__name__icontains=name)
+
+    def popular(self,min_riview=3):
+        with_count=self.annotate(review_count=Count('review'))
+        return with_count.filter(review_count__gte=min_riview)
+
 
 class Book (models.Model):
     LANGUAGE_CHOICES = [
