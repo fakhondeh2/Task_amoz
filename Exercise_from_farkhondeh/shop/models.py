@@ -40,6 +40,13 @@ class Profile(models.Model):
         ordering = ['author__name']
 
 
+class AuthorQuerySet(models.QuerySet):
+    def prolific(self, min_book=3):
+        with_count=self.annotate(book_count=Count('books'))
+        return with_count.filter(review_count__gte=min_book)
+
+
+
 
 class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
