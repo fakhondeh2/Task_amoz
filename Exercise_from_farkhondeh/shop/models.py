@@ -41,9 +41,9 @@ class Profile(models.Model):
 
 
 class AuthorQuerySet(models.QuerySet):
-    def prolific(self, min_book=3):
+    def prolific(self, min_books=3):
         with_count=self.annotate(book_count=Count('books'))
-        return with_count.filter(review_count__gte=min_book)
+        return with_count.filter(book_count__gte=min_book)
 
 
 
